@@ -62,6 +62,13 @@ h2{margin-top:26px;font:700 11px/1 'DM Sans';letter-spacing:.14em;text-transform
 .links a{text-decoration:none;text-align:center;border:1.5px solid var(--green);color:var(--green);border-radius:12px;padding:11px 8px;font:700 14px/1.2 'DM Sans'}
 footer{margin-top:24px;padding-top:16px;border-top:1px solid #e3dac4;text-align:center;font:400 12px/1.55 'DM Sans';color:var(--muted)}
 footer b{display:block;font:800 16px/1.2 'League Spartan',sans-serif;color:var(--green);letter-spacing:.02em;margin-bottom:2px}
+.help{display:block;margin-top:8px;text-align:center;text-decoration:none;font:500 14px/1.4 'DM Sans';color:var(--muted);padding:6px}
+.help b{color:var(--green);font-weight:700;text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:3px}
+.inapp{display:none;margin-top:10px;background:#fff;border:1px solid var(--tan);border-radius:12px;padding:11px 14px;font:500 13.5px/1.45 'DM Sans';color:var(--ink)}
+.inapp.on{display:block}
+.inapp b{color:var(--green)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.hero img{animation:rise .5s ease-out both}.body>*{animation:rise .5s ease-out both;animation-delay:.12s}}
 .qr{display:none}
 @media (min-width:760px){.qr{display:flex;gap:14px;align-items:center;margin-top:12px;background:#fff;border:1px solid var(--tan2);border-radius:12px;padding:12px}.qr img{width:86px;height:86px}.qr p{font:500 13px/1.4 'DM Sans';color:var(--muted)}.qr p b{display:block;color:var(--green)}}
 </style>
@@ -80,12 +87,14 @@ footer b{display:block;font:800 16px/1.2 'League Spartan',sans-serif;color:var(-
     <a class="btn save" href="zarek.vcf" download="Zarek Johnson.vcf">
       <span class="col">Save my contact<small>Adds me to your phone with my photo</small></span>
     </a>
+    <p class="inapp" id="inapp"><b>Opened inside an app?</b> Tap the menu and choose Open in browser first. Sign up works best in Safari or Chrome.</p>
     <a class="btn access" href="https://www.prophethomes.com/buy?agent=zarek-johnson" target="_blank" rel="noopener">
       <span class="col">Set up your investor access<small>Self sign up through Prophet Homes, about 2 minutes</small></span>
     </a>
+    <a class="help" id="help" href="sms:+13525449760">Stuck on sign up? <b>Text me</b></a>
     <div class="qr"><img src="qr.png" alt="QR code to set up investor access"><p><b>On a computer?</b>Scan with your phone to set up your access there.</p></div>
     <div class="row">
-      <a class="mini" href="sms:+13525449760">Text</a>
+      <a class="mini" id="text" href="sms:+13525449760">Text</a>
       <a class="mini" href="tel:+13525449760">Call</a>
       <a class="mini" href="mailto:zarek.johnson@prophethomes.com">Email</a>
     </div>
@@ -121,6 +130,15 @@ footer b{display:block;font:800 16px/1.2 'League Spartan',sans-serif;color:var(-
   var n = clean(p.get('n')), w = clean(p.get('w'));
   if(n){ var h=document.getElementById('hello'); h.textContent = n + ', good talking with you. Here is everything in one place.'; h.className='hello on'; }
   if(w){ var x=document.getElementById('watch'); x.innerHTML = '<b>Keeping an eye out for you:</b> '; x.appendChild(document.createTextNode(w)); x.className='watch on'; }
+
+  // Pretyped texts so the first message says who it is and what they want
+  var sms = function(body){ return 'sms:+13525449760?&body=' + encodeURIComponent(body); };
+  var hi = n ? 'Hi Zarek, it\'s ' + n + '. ' : 'Hi Zarek. ';
+  document.getElementById('help').href = sms(hi + 'I got stuck setting up my investor access. Can you help?');
+  document.getElementById('text').href = sms(hi + (w ? 'Here is what I am buying: ' + w.replace(/[.]+$/,'') + '.' : 'Here is what I buy: '));
+
+  // Facebook, Messenger and Instagram open links in their own browser
+  if(/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(navigator.userAgent)){ document.getElementById('inapp').className='inapp on'; }
 })();
 </script>
 </body>

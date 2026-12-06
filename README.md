@@ -27,3 +27,12 @@ card.zarekjohnson.com/?n=Kahn&w=Waterfront+lots+in+Treasure+Island
 * n = first name. The page opens with "Kahn, good talking with you."
 * w = what they want, with + between words. The page shows "Keeping an eye out for you: ..."
 * Leave both off for a general link (Facebook bio, email signature, cards at events).
+
+## Pretyped texts
+The card fills in the text message for the buyer:
+* Text button: "Hi Zarek, it's Mike. Here is what I am buying: ..." using n and w from the link.
+* Stuck on sign up? Text me: "Hi Zarek, it's Mike. I got stuck setting up my investor access. Can you help?"
+Without a name the message starts "Hi Zarek."
+
+## Opened inside Facebook, Messenger or Instagram
+Those apps open links in their own browser. When the card detects one, it shows a short note above the access button asking the buyer to open the card in Safari or Chrome first, so the email verification link brings them back to the same form.
