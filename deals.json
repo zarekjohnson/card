@@ -1,1 +1,5 @@
-[]
+[
+  {"ref":"B1","type":"Rental","area":"Lake Euclid, St. Pete","beds":3,"baths":2,"sells":"First come, first serve","hook":"Two units on one lot, back unit already rented. Newer roof and HVAC, plus an unused garage with room to add value."},
+  {"ref":"B2","type":"Teardown","area":"Jungle Terrace, St. Pete","sells":"First come, first serve","hook":"Vacant build site in Jungle Terrace. Oversized lot in Flood Zone X with wide frontage, ready for new construction."},
+  {"ref":"B3","type":"Fix and flip","area":"Sunset Park, South Tampa","beds":3,"baths":2,"sells":"First come, first serve","hook":"Oversized South Tampa lot near the water. Cosmetic rehab to resell, or clear it for a new build."}
+]
