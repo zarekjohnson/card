@@ -36,3 +36,14 @@ Without a name the message starts "Hi Zarek."
 
 ## Opened inside Facebook, Messenger or Instagram
 Those apps open links in their own browser. When the card detects one, it shows a short note above the access button asking the buyer to open the card in Safari or Chrome first, so the email verification link brings them back to the same form.
+
+## The deal feed (On the board)
+The feed reads `deals.json`. Each deal is teaser fields only, never an address, photo or packet:
+
+    {"ref":"B12","type":"Fix and flip","area":"Northeast St. Pete","hook":"One or two lines worth asking about.","tags":["Light rehab","Est. under $350K"],"expires":"2026-12-31"}
+
+* ref: the short code the buyer texts you about.
+* type: a type with lot, land or teardown in it shows the lot image. Everything else shows the house.
+* tags: label any number as an estimate.
+* expires: the deal hides itself after this date. Take it out of the file the day it sells.
+* An empty list `[]` shows "Text me what you buy" instead.
