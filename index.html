@@ -56,6 +56,8 @@ h1{font:800 40px/1 'League Spartan',sans-serif;color:var(--green);letter-spacing
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .mini{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;background:var(--tan2);color:var(--green);border-radius:14px;padding:12px 6px;font:700 14px/1.2 'DM Sans'}
 .mini .ic{width:20px;height:20px}
+.brk{margin-top:10px;text-align:center;font:400 12px/1.4 'DM Sans';color:var(--muted)}
+.brk b{color:var(--green)}
 .help{display:block;margin-top:8px;text-align:center;text-decoration:none;font:500 14px/1.4 'DM Sans';color:var(--muted);padding:6px}
 .help b{color:var(--green);font-weight:700;text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:3px}
 .inapp{display:none;margin-top:10px;background:#fff;border:1px solid var(--tan);border-radius:12px;padding:11px 14px;font:500 13.5px/1.45 'DM Sans';color:var(--ink)}
@@ -146,11 +148,12 @@ footer b{display:block;font:800 16px/1.2 'League Spartan',sans-serif;color:var(-
         <a class="mini" href="tel:+13525449760"><svg class="ic"><use href="#i-call"/></svg>Call</a>
         <a class="mini" href="mailto:zarek.johnson@prophethomes.com"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
       </div>
+      <p class="brk">Zarek Johnson · <b>Prophet Homes</b> · Licensed real estate brokerage</p>
     </div>
 
     <section class="rv" id="board">
-      <div class="feedhead"><h2>On the board</h2><a href="#access">Set up access</a></div>
-      <p class="feednote">Addresses, photos and packets go to investors with access. See one you like? Ask me about it.</p>
+      <div class="feedhead"><h2>On the board</h2><a href="#access">Request access</a></div>
+      <p class="feednote">Price, address, photos and packets go to investors with access. See one you like? Ask me about it.</p>
       <div class="feed" id="feed"></div>
     </section>
 
@@ -232,8 +235,12 @@ document.documentElement.className = 'js';
       var b = el('div','dbody');
       b.appendChild(el('div','dtype',d.type||''));
       b.appendChild(el('h3',null,d.area||''));
-      if(d.hook) b.appendChild(el('p',null,d.hook));
-      if(d.tags && d.tags.length){ var ul=el('ul','chips'); d.tags.forEach(function(t){ ul.appendChild(el('li',null,t)); }); b.appendChild(ul); }
+      if(d.hook && !/\$/.test(d.hook)) b.appendChild(el('p',null,d.hook));
+      // Public teaser fields only: area, type, beds and baths, how it sells. No price, address, photo or packet.
+      var chips = [];
+      if(d.beds || d.baths) chips.push([d.beds ? d.beds + ' bd' : '', d.baths ? d.baths + ' ba' : ''].filter(Boolean).join(' · '));
+      if(d.sells) chips.push(d.sells);
+      if(chips.length){ var ul=el('ul','chips'); chips.forEach(function(t){ ul.appendChild(el('li',null,t)); }); b.appendChild(ul); }
       var a = el('a','ask');
       a.href = sms(hi + 'I would like details on ' + d.ref + (d.type ? ', the ' + d.type.toLowerCase() : '') + (d.area ? ' in ' + d.area : '') + '. Is it still available?');
       a.innerHTML = '<svg class="ic"><use href="#i-text"/></svg>';

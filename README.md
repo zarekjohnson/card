@@ -38,12 +38,16 @@ Without a name the message starts "Hi Zarek."
 Those apps open links in their own browser. When the card detects one, it shows a short note above the access button asking the buyer to open the card in Safari or Chrome first, so the email verification link brings them back to the same form.
 
 ## The deal feed (On the board)
-The feed reads `deals.json`. Each deal is teaser fields only, never an address, photo or packet:
+The feed reads `deals.json`. Public teaser fields only: area, type, beds and baths, how it sells. Never a price, address, photo, packet, ARV or rehab number:
 
-    {"ref":"B12","type":"Fix and flip","area":"Northeast St. Pete","hook":"One or two lines worth asking about.","tags":["Light rehab","Est. under $350K"],"expires":"2026-12-31"}
+    {"ref":"B12","type":"Fix and flip","area":"Northeast St. Pete","beds":3,"baths":2,"sells":"First come, first serve","hook":"One or two lines worth asking about.","expires":"2026-12-31"}
 
 * ref: the short code the buyer texts you about.
 * type: a type with lot, land or teardown in it shows the lot image. Everything else shows the house.
-* tags: label any number as an estimate.
-* expires: the deal hides itself after this date. Take it out of the file the day it sells.
+* beds, baths: leave out for lots.
+* sells: "First come, first serve" or "Showing".
+* hook: no prices. A hook with a $ in it is hidden.
+* expires: optional backup. The deal hides itself after this date.
+* The daily Salesforce check keeps this file current. A deal stays only while it is under Available Properties with Approve Release checked.
+* Which Salesforce deal each ref belongs to lives in `feed-map.json`, kept on this computer only and never published.
 * An empty list `[]` shows "Text me what you buy" instead.
