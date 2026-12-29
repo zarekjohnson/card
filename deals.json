@@ -1,3 +1,4 @@
 [
-  {"ref":"B10","type":"Teardown","area":"West St. Pete","sells":"First come, first serve","hook":"Build site with alley access in flood zone X. New construction is already going up on the street."}
+  {"ref":"B10","type":"Teardown","area":"West St. Pete","sells":"First come, first serve","hook":"Build site with alley access in flood zone X. New construction is already going up on the street."},
+  {"ref":"B11","type":"Fix and flip","area":"Plant City","beds":3,"baths":2,"sells":"Showing","hook":"Off market 1990s block home with a 2 car garage in flood zone X. Room to update and bring it to the top of its market."}
 ]
