@@ -1,4 +1,5 @@
 [
   {"ref":"B10","type":"Teardown","area":"West St. Pete","sells":"First come, first serve","hook":"Build site with alley access in flood zone X. New construction is already going up on the street."},
-  {"ref":"B11","type":"Fix and flip","area":"Plant City","beds":3,"baths":2,"sells":"Showing","hook":"Off market 1990s block home with a 2 car garage in flood zone X. Room to update and bring it to the top of its market."}
+  {"ref":"B11","type":"Fix and flip","area":"Plant City","beds":3,"baths":2,"sells":"Showing","hook":"Off market 1990s block home with a 2 car garage in flood zone X. Room to update and bring it to the top of its market."},
+  {"ref":"B12","type":"Fix and flip","area":"Pinellas Point, St. Pete","beds":2,"baths":2,"sells":"First come, first serve","hook":"Straightforward flip with a 1 car garage and mostly cosmetic work. There is a natural spot in back to frame in a third bedroom."}
 ]
